@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#635bdb">
+  <title>BMI Calculator</title>
+  
+  <!-- Ionic Web Components -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+  
+  <!-- Ionicons -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons/dist/ionicons/ionicons.js"></script>
+
+  <!-- External Stylesheet Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <ion-app>
+    <ion-content fullscreen>
+      <main class="page-shell">
+
+        <header class="topbar">
+          <div class="brand-icon" aria-hidden="true">
+            <ion-icon name="body-outline"></ion-icon>
+          </div>
+          <div>
+            <p class="eyebrow">Wellness tools</p>
+            <h1>BMI Calculator</h1>
+          </div>
+        </header>
+
+        <p class="intro">
+          Get a quick estimate of your Body Mass Index
+          using your weight and height.
+        </p>
+
+        <ion-card class="form-card">
+          <h2 class="section-heading">
+            <ion-icon name="fitness-outline" aria-hidden="true"></ion-icon>
+            Enter your measurements
+          </h2>
+
+          <div class="field-group">
+            <label class="field-label" for="weight">
+              <span>Weight</span>
+              <span class="field-unit">Kilograms (kg)</span>
+            </label>
+            <ion-input
+              id="weight"
+              name="weight"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              step="any"
+              fill="outline"
+              placeholder="e.g. 68.5"
+              aria-label="Weight in kilograms"
+              aria-describedby="weightHint weightError"
+              required>
+            </ion-input>
+            <p class="field-hint" id="weightHint">
+              Enter your current weight in kilograms.
+            </p>
+            <p class="field-error" id="weightError" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="height">
+              <span>Height</span>
+              <span class="field-unit">Metres (m)</span>
+            </label>
+            <ion-input
+              id="height"
+              name="height"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              step="any"
+              fill="outline"
+              placeholder="e.g. 1.72"
+              aria-label="Height in metres"
+              aria-describedby="heightHint heightError"
+              required>
+            </ion-input>
+            <p class="field-hint" id="heightHint">
+              For example, 172 cm should be entered as 1.72 m.
+            </p>
+            <p class="field-error" id="heightError" role="alert" hidden></p>
+          </div>
+
+          <div class="button-row">
+            <ion-button
+              id="calculateBtn"
+              class="calculate-button"
+              expand="block"
+              type="button">
+              <ion-icon slot="start" name="calculator-outline" aria-hidden="true"></ion-icon>
+              Calculate BMI
+            </ion-button>
+            <ion-button
+              id="resetBtn"
+              class="reset-button"
+              expand="block"
+              fill="solid"
+              type="button">
+              <ion-icon slot="start" name="refresh-outline" aria-hidden="true"></ion-icon>
+              Reset
+            </ion-button>
+          </div>
+        </ion-card>
+
+        <ion-card
+          id="resultCard"
+          class="result-card"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden>
+          <div class="result-topline">
+            <span>
+              <ion-icon name="analytics-outline" aria-hidden="true"></ion-icon>
+              Your BMI result
+            </span>
+            <span>kg/m²</span>
+          </div>
+          <div class="result-value-row">
+            <output id="bmiValue" class="result-number" for="weight height">—</output>
+            <span class="result-unit">BMI</span>
+          </div>
+          <div id="categoryBadge" class="category-badge">
+            <ion-icon id="categoryIcon" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+            <span id="categoryText">Normal weight</span>
+          </div>
+          <p id="resultMessage" class="result-message"></p>
+          <div class="scale-track" aria-label="Illustration of BMI categories">
+            <span class="scale-under"></span>
+            <span class="scale-normal"></span>
+            <span class="scale-over"></span>
+            <span class="scale-obesity"></span>
+          </div>
+          <div class="scale-labels" aria-hidden="true">
+            <span>Underweight</span>
+            <span>Normal</span>
+            <span>Overweight</span>
+            <span>Obesity</span>
+          </div>
+        </ion-card>
+
+        <ion-card
+          id="adjustmentCard"
+          class="adjustment-card"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden>
+          <div class="adjustment-heading">
+            <div class="adjustment-icon" aria-hidden="true">
+              <ion-icon id="adjustmentIcon" name="scale-outline"></ion-icon>
+            </div>
+            <div>
+              <p class="adjustment-kicker">Your next step</p>
+              <h2 id="adjustmentTitle" class="adjustment-title">Weight adjustment</h2>
+            </div>
+          </div>
+          <p id="adjustmentAmount" class="adjustment-amount" hidden></p>
+          <p id="adjustmentMessage" class="adjustment-message"></p>
+          <p id="adjustmentFootnote" class="adjustment-footnote">
+            This is an estimate based on adult BMI cut-offs,
+            not an individual medical recommendation.
+            Aim for gradual, sustainable changes and seek
+            professional advice when needed.
+          </p>
+        </ion-card>
+
+        <aside class="info-card" aria-label="BMI classification information">
+          <div class="info-icon">
+            <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <p class="info-title">Classification standard</p>
+            <p class="info-copy">
+              Uses the WHO international adult BMI categories:
+              underweight &lt; 18.5; normal weight 18.5 to below 25;
+              overweight 25 to below 30; obesity ≥ 30.
+              <a href="https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                WHO reference
+              </a>.
+            </p>
+          </div>
+        </aside>
+
+        <p class="footer-note">
+          BMI is a screening measure, not a diagnosis.
+          These cut-offs are for adults and are not intended
+          for children or teenagers.
+        </p>
+
+      </main>
+    </ion-content>
+  </ion-app>
+
+  <!-- External Script Placement -->
+  <script src="script.js"></script>
+</body>
+</html>

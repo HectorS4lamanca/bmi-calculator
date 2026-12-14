@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #111827;
+        }
+
+        .calculator {
+            max-width: 390px;
+            margin: 0 auto;
+            padding: 16px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: 26px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .price {
+            background: #f0f5ff;
+            padding: 9px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            height: 44px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #5145bd;
+        }
+
+        .hint {
+            margin-top: 6px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        button {
+            width: 100%;
+            height: 39px;
+            border: 1px solid #312e81;
+            border-radius: 7px;
+            background: #5145bd;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4338a8;
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 12px;
+            min-height: 59px;
+            border: 2px solid #00796b;
+            border-radius: 8px;
+            background: #eafaf6;
+            color: #111827;
+            font-size: 15px;
+        }
+
+        .student-info {
+            margin-top: 18px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h1>Quantity calculator</h1>
+
+        <div class="price">
+            RM5 per item
+        </div>
+
+        <form id="quantityForm">
+
+            <label for="quantity">Quantity</label>
+
+            <input
+                type="number"
+                id="quantity"
+                min="1"
+                max="20"
+                step="1"
+                value="4"
+                required
+            >
+
+            <div class="hint">
+                Whole items only · Allowed quantity 1–20
+            </div>
+
+            <button type="submit">
+                Calculate Total
+            </button>
+
+        </form>
+
+        <div class="result" id="result" aria-live="polite">
+            Quantity 4. Total RM20.
+        </div>
+
+        <div class="student-info">
+            Name: Azfar Muiz
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("quantityForm");
+        const quantityInput = document.getElementById("quantity");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const quantity = Number(quantityInput.value);
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1 ||
+                quantity > 20
+            ) {
+                result.textContent =
+                    "Please enter a whole number between 1 and 20.";
+                return;
+            }
+
+            const total = quantity * 5;
+
+            result.textContent =
+                "Quantity " + quantity + ". Total RM" + total + ".";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI Calculator</title>
+  
+  <!-- Ionic Web Components -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+  
+  <!-- Ionicons for Status Icons -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons/dist/ionicons/ionicons.js"></script>
+  
+  <!-- qrcode.js Library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+  <!-- Google Fonts for typography matching -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ion-font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    ion-content {
+      --background: #f4f5ff;
+    }
+
+    .main-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Banner Card styling */
+    .banner-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 4px 16px rgba(41, 40, 105, 0.04);
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .banner-card img {
+      width: 100%;
+      height: auto;
+      max-height: 140px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* Form and Result Cards */
+    ion-card.custom-card {
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(49, 48, 110, 0.06);
+      background: #ffffff;
+      margin: 0;
+      padding: 6px;
+    }
+
+    ion-card-header {
+      padding-bottom: 4px;
+    }
+
+    ion-card-title {
+      font-weight: 800;
+      font-size: 20px;
+      color: #1a1b35;
+      letter-spacing: -0.02em;
+    }
+
+    ion-input {
+      --background: #fafaff;
+      --border-radius: 14px;
+      --border-color: #e2e3f3;
+      --border-width: 1.5px;
+      --padding-start: 14px;
+      --padding-end: 14px;
+      --padding-top: 14px;
+      --padding-bottom: 14px;
+      --highlight-color-focused: #2563eb;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: #1a1b35;
+    }
+
+    #message {
+      color: #b42318;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 4px 0 12px 4px;
+    }
+
+    ion-button {
+      --border-radius: 14px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: normal;
+      height: 50px;
+      margin-bottom: 8px;
+    }
+
+    /* Result View Styling */
+    .result-number {
+      font-size: 44px;
+      font-weight: 850;
+      color: #111827;
+      letter-spacing: -0.04em;
+      margin: 6px 0 10px 0;
+    }
+
+    .result-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+
+    /* Custom badge styling with icon integration */
+    .custom-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .custom-badge ion-icon {
+      font-size: 18px;
+    }
+
+    .badge-primary { color: #1d4ed8; background: #eff6ff; }
+    .badge-success { color: #047857; background: #ecfdf5; }
+    .badge-warning { color: #b45309; background: #fffbeb; }
+    .badge-danger  { color: #b91c1c; background: #fef2f2; }
+
+    /* Footer & QR Code Section */
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .footer-text {
+      color: #7b7d96;
+      font-size: 12px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(41, 40, 105, 0.06);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #qrcode img {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4f5168;
+    }
+  </style>
+</head>
+<body>  
+  <ion-app>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title class="ion-text-center">BMI Calculator</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <div class="main-container">
+        
+        <!-- Header Banner Card -->
+        <div class="banner-card">
+          <img src="a5e25d29-5cbb-4f5c-bef1-f2d53024a26e.jfif" alt="Know Your BMI Banner" id="bannerImg" />
+        </div>
+
+        <!-- Measurements Input Card -->
+        <ion-card class="custom-card">
+          <ion-card-header>
+            <ion-card-title>Your Measurements</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-input id="weight" type="number" label="Weight (kg)"
+              label-placement="stacked" placeholder="65">
+            </ion-input>
+            
+            <ion-input id="height" type="number" label="Height (m)"
+              label-placement="stacked" placeholder="1.70">
+            </ion-input>
+            
+            <p id="message" role="alert"></p>
+            
+            <ion-button expand="block" color="primary" onclick="calculateBMI()">
+              Calculate BMI
+            </ion-button>
+            
+            <ion-button expand="block" fill="outline" color="primary" onclick="resetBMI()">
+              Reset
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Result Display Card -->
+        <ion-card id="result" class="custom-card" hidden aria-live="polite">
+          <ion-card-content class="ion-text-center" style="padding-top: 20px; padding-bottom: 20px;">
+            <p class="result-title">Your BMI</p>
+            <div id="bmiValue" class="result-number"></div>
+            <div>
+              <span id="status" class="custom-badge">
+                <ion-icon id="statusIcon" name="checkmark-circle-outline"></ion-icon>
+                <span id="statusText">Normal weight</span>
+              </span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Footer with QR Code generated via qrcode.js -->
+        <footer class="footer-section">
+          <p class="footer-text">Adult BMI categories. For learning purposes.</p>
+          
+          <div class="qr-card">
+            <div id="qrcode"></div>
+            <span class="qr-label">Scan to visit 1MDB website</span>
+          </div>
+        </footer>
+
+      </div>
+    </ion-content>
+  </ion-app>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      new QRCode(document.getElementById("qrcode"), {
+        text: "https://en.wikipedia.org/wiki/1MDB",
+        width: 110,
+        height: 110,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    });
+
+    const weight = document.getElementById('weight');
+    const height = document.getElementById('height');
+    const message = document.getElementById('message');
+    const result = document.getElementById('result');
+    const bmiValue = document.getElementById('bmiValue');
+    const status = document.getElementById('status');
+    const statusText = document.getElementById('statusText');
+    const statusIcon = document.getElementById('statusIcon');
+
+    function calculateBMI() {
+      const w = Number(weight.value);
+      const h = Number(height.value);
+      result.hidden = true;
+      message.textContent = '';
+      
+      const bmi = w / (h * h);
+      
+      if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0 || !Number.isFinite(bmi)) {
+        message.textContent = 'Please enter valid weight and height above zero.';
+        return;
+      }
+      
+      let category, badgeClass, iconName;
+      if (bmi < 18.5) { 
+        category = 'Underweight'; 
+        badgeClass = 'badge-primary'; 
+        iconName = 'arrow-down-circle-outline';
+      } else if (bmi < 25) { 
+        category = 'Normal weight'; 
+        badgeClass = 'badge-success'; 
+        iconName = 'checkmark-circle-outline';
+      } else if (bmi < 30) { 
+        category = 'Overweight'; 
+        badgeClass = 'badge-warning'; 
+        iconName = 'alert-circle-outline';
+      } else { 
+        category = 'Obesity'; 
+        badgeClass = 'badge-danger'; 
+        iconName = 'warning-outline';
+      }
+      
+      bmiValue.textContent = bmi.toFixed(2);
+      statusText.textContent = category;
+      statusIcon.setAttribute('name', iconName);
+      status.className = `custom-badge ${badgeClass}`;
+      result.hidden = false;
+      
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetBMI() {
+      weight.value = '';
+      height.value = '';
+      message.textContent = '';
+      result.hidden = true;
+    }
+  </script>
+</body>
+</html>
